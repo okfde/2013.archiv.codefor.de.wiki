@@ -60,4 +60,4 @@ You can find all project images in
 `/assets/projects/:ok_lab_key/project-name.jpg`
 *(notice that :ok_lab_key is the key of your Lab)*
 
-To add a new project image make sure the directory named with the labs key in `/assets/projects/` is present. If not, you'll need to create it. Go into it and place your image. Make sure your image name is the same as the one you specified in the project file.
+To add a new project image make sure the directory named with the labs key in `/assets/projects/` is present. If not, you'll need to create it. Go into it and place your image there. Make sure your images' name is the same as the one you've specified earlier in the project file.

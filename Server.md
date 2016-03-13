@@ -28,7 +28,7 @@ Für das Port-Forwarding an die neue Instanz einfach in der Datei `/etc/libvirt/
 
 Dies leitet am Host den Port `34567` auf den Port `22` des internen Hosts `192.168.122.234` weiter. Der Name muss mit dem beim `virt-install` angegebenen übereinstimmen. Die IP-Adress erhält man, in dem man sich noch einmal über die VNC-Session in den neuen Server einloggt und dort `ip addr` ausführt oder auf dem Host die vergebenen IP-Adressen mittels `arp -an -i virbr0` listet.
 
-Das benutzte Tool für das Port-Forwarding heißt [libvirt-hook-qemu](https://github.com/saschpe/libvirt-hook-qemu).
+Das benutzte Tool für das Port-Forwarding ist [libvirt-hook-qemu](https://github.com/saschpe/libvirt-hook-qemu).
 
 ### Installation abschließen
 

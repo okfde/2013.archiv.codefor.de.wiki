@@ -55,3 +55,13 @@ Es kann sich nun mittels folgenden Befehl und dem Port aus dem Schritt "Port-For
 ```shell
 $ ssh USERNAME@example.org -p 34567
 ```
+
+## Virtuelle Maschine löschen
+
+Um einen virtuelle Maschine zu löschen den Port-Forwarding-Eintrag in `/etc/libvirt/hooks/qemu.json` entfernen und folgende Befehle ausführen:
+
+```shell
+$ virsh destroy leipzig_projekt1
+$ virsh undefine leipzig_projekt1
+$ rm /var/lib/libvirt/images/leipzig_projekt1.img
+```

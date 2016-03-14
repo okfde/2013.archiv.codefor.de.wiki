@@ -1,1 +1,3 @@
-[[Adding new projects]]
+**How to**
+
+* [[Adding new projects]]

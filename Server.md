@@ -3,7 +3,7 @@
 ## Konzept
 
 * einzelne VMs für Labs/einzelne Projekte der Labs - je nachdem, wie es vom Lab gewünscht ist (im #codeforde-server Slack-Channel anfragen)
-* Port-Forwarding nur für SSH an die VM - die Anwendung selbst soll dann über Nginx laufen, damit z.B. das SSL-Offloading einheitlich auf dem Host stattfinden kann 
+* Port-Forwarding nur für SSH an die VM - die Anwendung selbst soll dann über Nginx laufen, damit z.B. das SSL-Offloading einheitlich auf dem Host stattfinden kann (siehe weiter unten)
 
 ## Neue virtuelle Maschine bereitstellen
 
@@ -72,3 +72,7 @@ $ virsh destroy leipzig_projekt1
 $ virsh undefine leipzig_projekt1
 $ rm /var/lib/libvirt/images/leipzig_projekt1.img
 ```
+
+## Let's Encrypt
+
+... Morris hat das schon eingerichtet aber noch nicht dokumentiert :( - siehe `/etc/letsencrypt.sh` (User `letsencrypt` ruft das täglich auf)

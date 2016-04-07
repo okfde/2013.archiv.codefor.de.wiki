@@ -54,6 +54,11 @@ $ virsh shutdown leipzig_projekt1
 $ virsh start leipzig_projekt1
 ```
 
+Am besten jetzt noch einen Shortcut für diesen Host in `/etc/hosts` hinterlegen, dass man nicht immer wieder die IP nachschlagen muss (folgende Zeile hinzufügen):
+
+```
+192.168.122.234 leipzig_projekt1
+```
 
 ### Einloggen auf der virtuellen Maschine 
 
@@ -75,4 +80,19 @@ $ rm /var/lib/libvirt/images/leipzig_projekt1.img
 
 ## Let's Encrypt
 
-... Morris hat das schon eingerichtet aber noch nicht dokumentiert :( - siehe `/etc/letsencrypt.sh` (User `letsencrypt` ruft das täglich auf)
+Wichtig: Vorab natürlich die neue Domain ins DNS eintragen. ;)
+
+Folgende Befehle kopieren eine Nginx-Konfiguration, setzen die URL/Domain, registrieren die Domain in der Letsencrypt.sh-Konfiguration, beziehen die SSL-Zertifikate, und starten den Nginx neu.
+
+```shell
+$ DOMAIN=projekt1.leipzig.codefor.de
+$ INTERNAL=leipzig_projekt1:8080
+$ cp /etc/nginx/sites-available/TEMPLATE /etc/nginx/sites-available/$DOMAIN
+$ sed -i -e "s/EXTERNAL_DOMAIN/$DOMAIN/" /etc/nginx/sites-available/$DOMAIN
+$ sed -i -e "s/INTERNAL_URL/$INTERNAL/" /etc/nginx/sites-available/$DOMAIN
+$ echo $DOMAIN >> /etc/letsencrypt.sh/domains.txt
+$ ln -s ../sites-available/$DOMAIN /etc/nginx/sites-enabled/$DOMAIN
+$ service nginx reload
+$ su letsencrypt -c "~/letsencrypt.sh/letsencrypt.sh -c"
+$ service nginx reload
+```

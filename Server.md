@@ -85,14 +85,14 @@ Wichtig: Vorab natürlich die neue Domain ins DNS eintragen. ;)
 Folgende Befehle kopieren eine Nginx-Konfiguration, setzen die URL/Domain, registrieren die Domain in der Letsencrypt.sh-Konfiguration, beziehen die SSL-Zertifikate, und starten den Nginx neu.
 
 ```shell
-$ DOMAIN=projekt1.leipzig.codefor.de
-$ INTERNAL=leipzig_projekt1:8080
-$ cp /etc/nginx/sites-available/TEMPLATE /etc/nginx/sites-available/$DOMAIN
-$ sed -i -e "s/EXTERNAL_DOMAIN/$DOMAIN/" /etc/nginx/sites-available/$DOMAIN
-$ sed -i -e "s/INTERNAL_URL/$INTERNAL/" /etc/nginx/sites-available/$DOMAIN
-$ echo $DOMAIN >> /etc/letsencrypt.sh/domains.txt
-$ ln -s ../sites-available/$DOMAIN /etc/nginx/sites-enabled/$DOMAIN
-$ service nginx reload
-$ su letsencrypt -c "~/letsencrypt.sh/letsencrypt.sh -c"
-$ service nginx reload
+DOMAIN=projekt1.leipzig.codefor.de
+INTERNAL=leipzig_projekt1:8080
+cp /etc/nginx/sites-available/TEMPLATE /etc/nginx/sites-available/$DOMAIN
+sed -i -e "s/EXTERNAL_DOMAIN/$DOMAIN/" /etc/nginx/sites-available/$DOMAIN
+sed -i -e "s/INTERNAL_URL/$INTERNAL/" /etc/nginx/sites-available/$DOMAIN
+echo $DOMAIN >> /etc/letsencrypt.sh/domains.txt
+ln -s ../sites-available/$DOMAIN /etc/nginx/sites-enabled/$DOMAIN
+service nginx reload
+su letsencrypt -c "~/letsencrypt.sh/letsencrypt.sh -c"
+service nginx reload
 ```

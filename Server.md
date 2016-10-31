@@ -105,3 +105,8 @@ service nginx reload
 su letsencrypt -c "~/letsencrypt.sh/letsencrypt.sh -c"
 service nginx reload
 ```
+
+## Passwort Recovery
+
+* mount VM image: https://paolozaino.wordpress.com/2013/08/07/how-to-recover-kvm-virtual-machine-root-password/comment-page-1/
+* generate new password hash: http://unix.stackexchange.com/a/198906
